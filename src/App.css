@@ -1,0 +1,278 @@
+/* =========================================
+   1. 定义亮色（默认白天）主题变量
+   ========================================= */
+:root {
+  /* 👇 在这里写上你图片的路径，确保名字和格式一致 */
+  --bg-image: url('/bg.jpg'); /* 背景图片 */
+  
+  /* 白天模式：给图片加一层非常淡的白色遮罩，让画面更清爽 */
+  --bg-overlay: rgba(255, 255, 255, 0.1); 
+  
+  --glass-bg: rgba(255, 255, 255, 0.4); /* 卡片背景：半透明白 */
+  --glass-border: rgba(255, 255, 255, 0.6); /* 卡片边缘：高亮白边 */
+  
+  --text-main: #1d1d1f; /* 苹果风格的深灰色文字 */
+  --text-sub: #555555;
+  
+  --btn-bg: rgba(255, 255, 255, 0.5);
+  --btn-hover: rgba(255, 255, 255, 0.8);
+  --shadow: rgba(0, 0, 0, 0.08); /* 白天淡淡的阴影 */
+}
+
+/* =========================================
+   2. 监听系统暗黑模式（夜晚或深色主题）并覆盖变量
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 夜间模式：给同一张图片加一层深色半透明遮罩，保护视力且让白字更清晰 */
+    --bg-overlay: rgba(0, 0, 0, 0.6); 
+    
+    --glass-bg: rgba(0, 0, 0, 0.35); /* 卡片背景：半透明黑 */
+    --glass-border: rgba(255, 255, 255, 0.15); /* 卡片边缘：微弱白边 */
+    
+    --text-main: #f5f5f7; /* 纯白文字 */
+    --text-sub: #a1a1a6;
+    
+    --btn-bg: rgba(255, 255, 255, 0.1);
+    --btn-hover: rgba(255, 255, 255, 0.25);
+    --shadow: rgba(0, 0, 0, 0.5); /* 夜间加深阴影 */
+  }
+}
+
+/* =========================================
+   3. 网页基础样式
+   ========================================= */
+body {
+  margin: 0;
+  /* 👇 核心魔法：把遮罩层和你的图片叠加在一起 */
+  background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
+  background-size: cover; /* 让图片按比例缩放，铺满整个屏幕 */
+  background-position: center; /* 保证图片的中心始终在屏幕中间 */
+  background-attachment: fixed; /* 网页上下滚动时，背景图片固定不动 */
+  
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-image 0.5s ease, color 0.5s ease; /* 切换主题时有平滑过渡 */
+}
+
+/* 让整个页面内容居中 */
+.home {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   4. 毛玻璃卡片核心样式
+   ========================================= */
+.glass-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  
+  padding: 60px 100px;
+  border-radius: 24px;
+  
+  /* 毛玻璃ui */
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);         /* 核心：背景模糊 */
+  -webkit-backdrop-filter: blur(24px); /* 兼容苹果浏览器 */
+  
+  /* 立体感细节：发光边框 + 柔和阴影 */
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--shadow);
+}
+
+/* =========================================
+   5. 文字与按钮细节
+   ========================================= */
+.glass-panel h1 {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.glass-panel h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.glass-button {
+  padding: 12px 32px;
+  border-radius: 50px;
+  background: var(--btn-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: var(--btn-hover);
+  box-shadow: 0 4px 15px var(--shadow);
+  transform: scale(1.02); /* 鼠标放上去微微放大 */
+}
+/* =========================================
+   6. 内部收藏夹大面板样式
+   ========================================= */
+.gallery-panel {
+  width: 85vw;           /* 宽度占屏幕的 85% */
+  max-width: 1200px;     /* 最大不超过 1200px */
+  height: 80vh;          /* 高度占屏幕的 80% */
+  justify-content: flex-start; /* 内容从上往下排，不再全部居中挤在一起 */
+  padding: 40px 50px;
+}
+
+/* 收藏夹顶部标题栏 */
+.gallery-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* 标题在左，按钮在右 */
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border); /* 底部分界线 */
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.gallery-header h2 {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* 返回按钮稍微做小一点 */
+.small-btn {
+  margin-top: 0;
+  padding: 8px 24px;
+  font-size: 1rem;
+}
+
+/* =========================================
+   7. 收藏夹内部网格与卡片 (核心排版)
+   ========================================= */
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  /* 魔法布局：自动计算列数，每个卡片最小 220px 宽，响应式极佳 */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: 24px; /* 卡片之间的间距 */
+  overflow-y: auto; /* 如果内容太多，允许内部向下滚动 */
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+
+/* 内部的小毛玻璃卡片 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15); /* 稍微比底层背景亮一点 */
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Q弹的动画效果 */
+}
+
+/* 适配暗黑模式的卡片背景 */
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* 鼠标放上小卡片时的悬停特效 */
+.glass-card:hover {
+  background: var(--btn-hover);
+  transform: translateY(-8px); /* 向上浮动 */
+  box-shadow: 0 12px 24px var(--shadow);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+}
+
+.glass-card p {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+/* =========================================
+   8. 具体内容页展示区
+   ========================================= */
+.content-area {
+  width: 100%;
+  height: 100%; /* 撑满剩下的空间 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05); /* 给内容区一点极其微弱的底色区分 */
+  border-radius: 16px;
+  border: 1px dashed var(--glass-border); /* 用虚线框表示这里是存放内容的地方 */
+}
+
+.empty-tips {
+  color: var(--text-sub);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+/* =========================================
+   9. 神秘网站链接区样式
+   ========================================= */
+.links-container {
+  display: flex;
+  flex-direction: column; /* 让按钮从上往下竖着排 */
+  gap: 20px;
+  width: 80%;
+  max-width: 400px; /* 控制一下按钮的最大宽度，不然太长了 */
+}
+
+.link-item {
+  text-decoration: none; /* 去掉超链接默认的下划线 */
+  text-align: center;    /* 文字居中 */
+  font-size: 1.2rem;
+  padding: 16px;
+}
+/* =========================================
+   11. 搬石视频区样式
+   ========================================= */
+.videos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+}
+
+.video-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 16px;
+  text-decoration: none;
+}
+
+.video-icon {
+  font-size: 3rem;
+}
+
+.video-name {
+  font-size: 1rem;
+  text-align: center;
+  word-break: break-all;
+}
+.upload-trigger {
+  cursor: pointer;
+  border: 2px dashed var(--glass-border) !important;
+}
